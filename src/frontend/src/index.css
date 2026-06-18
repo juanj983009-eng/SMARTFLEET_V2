@@ -1,0 +1,19 @@
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,100..800;1,100..800&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body, #root {
+    background-color: #000000 !important;
+    color: #f1f5f9;
+    font-family: 'JetBrains Mono', 'Courier New', Courier, monospace;
+  }
+}
+
+.card-container {
+  background-color: #111827;
+  border: 1px solid #1f2937;
+  border-radius: 4px;
+}

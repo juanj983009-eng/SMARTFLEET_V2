@@ -1,0 +1,78 @@
+version: '3.8'
+
+networks:
+  smartfleet_network:
+    name: smartfleet_network
+    driver: bridge
+
+volumes:
+  postgres_data:
+  cassandra_data:
+  mongo_data:
+
+services:
+  postgres_fleet:
+    image: postgres:15-alpine
+    container_name: postgres_fleet
+    networks:
+      - smartfleet_network
+    environment:
+      POSTGRES_USER: juan_admin
+      POSTGRES_PASSWORD: SmartFleetSecure2026!
+      POSTGRES_DB: smartfleet_db
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+  mongo_fleet:
+    image: mongo:6.0
+    container_name: mongo_fleet
+    networks:
+      - smartfleet_network
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: juan_admin
+      MONGO_INITDB_ROOT_PASSWORD: MongoFleetSecure2026!
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongo_data:/data/db
+
+  cassandra_fleet:
+    image: cassandra:4.1
+    container_name: cassandra_fleet
+    networks:
+      - smartfleet_network
+    ports:
+      - "9042:9042"
+    volumes:
+      - cassandra_data:/var/lib/cassandra
+    environment:
+      - JVM_OPTS=-Xms512m -Xmx1024m
+
+  fastapi_fleet_api:
+    build:
+      context: .
+      dockerfile: src/backend/Dockerfile
+    container_name: fastapi_fleet_api
+    networks:
+      - smartfleet_network
+    ports:
+      - "8000:8000"
+    environment:
+      - CASSANDRA_HOST=cassandra_fleet
+    depends_on:
+      - cassandra_fleet
+      - mongo_fleet
+
+  telemetry_simulator:
+    build:
+      context: ./src/telemetry
+      dockerfile: Dockerfile
+    container_name: telemetry_simulator
+    networks:
+      - smartfleet_network
+    environment:
+      - CASSANDRA_HOST=cassandra_fleet
+    depends_on:
+      - cassandra_fleet

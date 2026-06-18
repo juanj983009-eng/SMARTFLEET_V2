@@ -1,0 +1,8 @@
+cat <<EOT > .gitignore
+node_modules/
+dist/
+.env
+.vite/
+.DS_Store
+*.log
+EOT
