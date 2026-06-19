@@ -322,7 +322,7 @@ const LiveTelemetryDashboard = () => {
               <span style={{ backgroundColor: '#06b6d4', color: '#0a0e17', fontSize: '9px', fontWeight: 'extrabold', padding: '0.5px 4px', borderRadius: '2px' }}>PRO</span>
             </div>
             <span style={{ fontSize: '7.5px', color: '#64748b', marginTop: '1px', letterSpacing: '0.03em' }}>
-              ENTERPRISE FLEET MANAGEMENT SYSTEM | BUILD 4.2.1 · LOGÍSTICA PORTUARIA · CARTAGENA
+              ENTERPRISE FLEET MANAGEMENT SYSTEM | BUILD 4.2.1 · LOGÍSTICA PORTUARIA · CALLAO / LIMA
             </span>
           </div>
 
@@ -578,7 +578,7 @@ const LiveTelemetryDashboard = () => {
       <div className="grid grid-cols-1 lg:grid-cols-2" style={{ gap: '12px' }}>
         {/* Mapa de Seguimiento de Flota */}
         <section style={cardStyle} className="flex flex-col justify-between">
-          <h2 className="text-xs font-bold text-slate-400 tracking-widest uppercase mb-3 font-mono" style={sectionTitleStyle}>Seguimiento Geográfico de Flota</h2>
+          <h2 className="text-xs font-bold text-slate-400 tracking-widest uppercase mb-3 font-mono" style={sectionTitleStyle}>PUERTO DEL CALLAO - SEGUIMIENTO DE FLOTA</h2>
           <div className="h-80 w-full rounded-[4px] overflow-hidden border border-slate-800">
             <MapContainer 
               center={[-12.0266, -76.9111]} 
@@ -817,7 +817,7 @@ const LiveTelemetryDashboard = () => {
             <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
             <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
           </span>
-          <span>SMARTFLEET ENTERPRISE · LOGÍSTICA PORTUARIA · CARTAGENA DE INDIAS · © 2026</span>
+          <span>SMARTFLEET ENTERPRISE · LOGÍSTICA PORTUARIA · CALLAO - PERÚ · © 2026</span>
         </div>
       </footer>
     </div>
