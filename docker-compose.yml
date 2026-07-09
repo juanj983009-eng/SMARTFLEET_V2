@@ -61,9 +61,27 @@ services:
       - "8000:8000"
     environment:
       - CASSANDRA_HOST=cassandra_fleet
+      - POSTGRES_HOST=postgres_fleet
+      - POSTGRES_USER=juan_admin
+      - POSTGRES_PASSWORD=SmartFleetSecure2026!
+      - POSTGRES_DB=smartfleet_db
+      - POSTGRES_PORT=5432
     depends_on:
       - cassandra_fleet
       - mongo_fleet
+      - postgres_fleet
+
+  osrm_backend:
+    image: python:3.10-slim
+    container_name: osrm_backend
+    networks:
+      - smartfleet_network
+    ports:
+      - "5000:5000"
+    volumes:
+      - ./src/osrm:/app
+    working_dir: /app
+    command: python mock_osrm.py
 
   telemetry_simulator:
     build:
@@ -76,3 +94,16 @@ services:
       - CASSANDRA_HOST=cassandra_fleet
     depends_on:
       - cassandra_fleet
+      - osrm_backend
+
+  frontend_react:
+    build:
+      context: ./src/frontend
+      dockerfile: Dockerfile
+    container_name: frontend_react
+    networks:
+      - smartfleet_network
+    ports:
+      - "5173:5173"
+    depends_on:
+      - fastapi_fleet_api
